@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Register</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f2f2f2;
+        }
+
+        .box{
+            width:450px;
+            margin:40px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        input,select{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+
+        p{
+            text-align:center;
+        }
+
+        a{
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Register</h2>
+
+<form id="registerForm">
+
+<input
+type="text"
+id="name"
+placeholder="Enter Name"
+required>
+
+<input
+type="text"
+id="family_name"
+placeholder="Enter Family Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Enter Email"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password"
+required>
+
+<input
+type="text"
+id="mobile"
+placeholder="Enter Mobile Number"
+required>
+
+<input type="hidden" id="role" value="Admin">
+
+
+<input
+type="hidden"
+id="status"
+value="Active">
+
+<button type="submit">
+
+Register
+
+</button>
+
+</form>
+
+<p>
+
+Already have an account?
+
+<a href="index.html">
+
+Login
+
+</a>
+
+</p>
+
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+$("#registerForm").submit(function(e){
+
+e.preventDefault();
+
+$.ajax({
+
+url:"api/register.php",
+
+type:"POST",
+
+dataType:"json",
+
+data:{
+
+name:$("#name").val(),
+
+family_name:$("#family_name").val(),
+
+email:$("#email").val(),
+
+password:$("#password").val(),
+
+mobile:$("#mobile").val(),
+
+role:$("#role").val(),
+
+status:$("#status").val()
+
+},
+
+success:function(response){
+
+    if(response.status){
+
+        alert(response.message);
+        window.location.href = "index.html";
+
+    }else if(response.message == "Email Already Exists"){
+
+        alert("Email already exists. Please login.");
+        window.location.href = "index.html";
+
+    }else{
+
+        alert(response.message);
+
+    }
+
+},
+
+error:function(xhr){
+
+console.log(xhr.responseText);
+
+alert(xhr.responseText);
+
+}
+
+});
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

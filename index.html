@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Login</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+        }
+
+        .box{
+            width:400px;
+            margin:70px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:blue;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkblue;
+        }
+
+        p{
+            text-align:center;
+        }
+
+        a{
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Login</h2>
+
+    <form id="loginForm">
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter Email"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+            required
+        >
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="register.html">Register</a>
+    </p>
+
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+    $("#loginForm").submit(function(e){
+
+        e.preventDefault();
+
+        $.ajax({
+
+            url:"api/login.php",
+
+            type:"POST",
+
+            dataType:"json",
+
+            data:{
+
+                email:$("#email").val(),
+
+                password:$("#password").val()
+
+            },
+
+            success:function(response){
+
+                if(response.status)
+                {
+
+                    // Store user data
+
+                    localStorage.setItem("user_id",response.data.user_id);
+                    localStorage.setItem("family_id",response.data.family_id);
+                    localStorage.setItem("name",response.data.name);
+                    localStorage.setItem("role",response.data.role);
+                    localStorage.setItem("email",response.data.email);
+
+                    alert(response.message);
+
+                    window.location="dashboard.html";
+
+                }
+                else
+                {
+                    alert(response.message);
+                }
+
+            },
+
+            error:function(xhr){
+
+                alert("Server Error");
+
+                console.log(xhr.responseText);
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

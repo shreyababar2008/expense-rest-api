@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Logout</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body>
+
+<script>
+
+$(document).ready(function(){
+
+    $.ajax({
+
+        url:"api/logout.php",
+
+        type:"POST",
+
+        dataType:"json",
+
+        success:function(response){
+
+            if(response.status){
+
+                localStorage.clear();
+                sessionStorage.clear();
+
+                alert(response.message);
+
+                window.location.href="index.html";
+
+            }
+            else{
+
+                alert("Logout Failed");
+
+            }
+
+        },
+
+        error:function(){
+
+            alert("Server Error");
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
